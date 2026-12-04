@@ -1,37 +1,24 @@
 class Solution:
-    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:
+    def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
         graph = defaultdict(list)
+        indegree = [0]*numCourses
 
-        for a, b in prerequisites:
-            graph[a].append(b) 
+        for nextCourse, course in prerequisites:
+            graph[course].append(nextCourse)
+            indegree[nextCourse]+=1
 
-        UNVISITED = 0
-        VISITING = 1
-        VISITED = 2
-
-        states = [UNVISITED]*numCourses
-
-        def dfs(node):
-            state = states[node]
-
-            if state == VISITED:
-                return True
-
-            elif state == VISITING:
-                return False
-
-            states[node] = VISITING
-
-            for nei in graph[node]:
-                if not dfs(nei):
-                    return False
-
-            states[node] = VISITED
-
-            return True
-
+        q = deque()
         for i in range(numCourses):
-            if not dfs(i):
-                return False
+            if indegree[i]==0:
+                q.append(i)
 
-        return True
+        courses_finished = 0
+        while q:
+            cur_node = q.popleft()
+            courses_finished += 1
+            for nei in graph[cur_node]:
+                indegree[nei]-=1
+                if indegree[nei]==0:
+                    q.append(nei)
+
+        return courses_finished==numCourses
