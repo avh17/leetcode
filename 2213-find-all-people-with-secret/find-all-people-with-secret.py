@@ -1,20 +1,19 @@
 class Solution:
     def findAllPeople(self, n: int, meetings: list[list[int]], firstPerson: int) -> list[int]:
-        meetings.sort(key = lambda x:x[2])
+        meetings.sort(key=lambda x: x[2])
 
-        meeting_dict = defaultdict(list)
+        meetings_dict = defaultdict(list)
 
         for person1, person2, time in meetings:
-            meeting_dict[time].append([person1, person2])
+            meetings_dict[time].append([person1, person2])
 
         has_secret = {0, firstPerson}
 
-        for time, meetings in meeting_dict.items():
+        for time, meeting in meetings_dict.items():
             graph = defaultdict(list)
-
             seen = set()
 
-            for person1, person2 in meetings:
+            for person1, person2 in meeting:
                 graph[person1].append(person2)
                 graph[person2].append(person1)
 
@@ -28,9 +27,11 @@ class Solution:
 
             while queue:
                 person = queue.popleft()
+
                 for nei in graph[person]:
                     if nei not in has_secret:
                         has_secret.add(nei)
                         queue.append(nei)
 
+        
         return list(has_secret)
