@@ -4,11 +4,15 @@ class Solution:
         for num in nums:
             freq_map[num] = 1+freq_map.get(num,0)
 
-        heap = []
-        for num in freq_map:
-            heapq.heappush(heap, (freq_map[num], num))
+        n = len(nums)
 
-            if len(heap) > k:
-                heapq.heappop(heap)
-                        
-        return [num for _, num in heap]
+        buckets = [[] for i in range(n+1)]
+
+        for num, count in freq_map.items():
+            buckets[count].append(num)
+
+        res = []
+        for i in range(n, 0, -1):
+            res.extend(buckets[i])
+            if len(res)==k:
+                return res
