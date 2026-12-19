@@ -1,10 +1,10 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
+        if not s:
+            return 0
         charSet = set()
         l = 0
         res = 0
-        if not s:
-            return res
 
         for r in range(len(s)):
             while s[r] in charSet:
