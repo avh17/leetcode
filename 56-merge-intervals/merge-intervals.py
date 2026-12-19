@@ -1,13 +1,11 @@
 class Solution:
-    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
-        intervals.sort(key = lambda i:i[0])
-        output = [intervals[0]]
-
-        for start, end in intervals[1:]:
-            lastEnd = output[-1][1]
-            if start<=lastEnd: # [1,5],[2,4]
-                output[-1][1] = max(lastEnd, end)
+    def merge(self, intervals: list[list[int]]) -> list[list[int]]:
+        intervals = sorted(intervals, key = lambda x: x[0])
+        res = []
+        for start, end in intervals:
+            if res and start <= res[-1][1]:
+                res[-1][1] = max(res[-1][1], end)
             else:
-                output.append([start, end])
+                res.append([start, end])
 
-        return output
+        return res
