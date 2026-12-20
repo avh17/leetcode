@@ -25,10 +25,10 @@ class Solution:
             for i, (dr, dc) in enumerate(directions, 1):
                 nr, nc = r+dr, c+dc
 
-                weight = 0 if grid[r][c] == i else 1
-                new_cost = cost+weight
-
                 if 0<=nr<ROWS and 0<=nc<COLS:
+                    weight = 0 if grid[r][c] == i else 1
+                    new_cost = cost+weight
+
 
                     if new_cost < dist[nr][nc]:
                         dist[nr][nc] = new_cost # relaxation
