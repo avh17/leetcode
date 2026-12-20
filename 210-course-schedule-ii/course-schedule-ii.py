@@ -1,35 +1,31 @@
 class Solution:
-    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:
-        res = []
+    def findOrder(self, numCourses: int, prerequisites: list[list[int]]) -> list[int]:
+        # 0 (src) -> 1 (dst) (src) -> 3
+        #         -> 2 -> 3
+        # 0->1 1->0
         graph = defaultdict(list)
+        indegree = [0]*numCourses
 
-        for a, b in prerequisites:
-            graph[a].append(b)
+        for dst, src in prerequisites:
+            graph[src].append(dst)
+            indegree[dst] += 1
 
-        UNVISITED = 0
-        VISITING = 1
-        VISITED = 2
+        q = deque()
+        
+        for node in range(numCourses):
+            if indegree[node]==0:
+                q.append(node)
 
-        states = [UNVISITED]*numCourses
+        courses_finished = 0
+        res = []
+        while q:
+            cur_node = q.popleft()
+            courses_finished+=1
+            res.append(cur_node)
+            for nei in graph[cur_node]:
+                indegree[nei]-=1
+                if indegree[nei]==0:
+                    q.append(nei)
 
-        def dfs(i):
-            if states[i] == VISITED:
-                return True
-            elif states[i] == VISITING:
-                return False
-
-            states[i] = VISITING
-
-            for nei in graph[i]:
-                if not dfs(nei):
-                    return False
-
-            states[i] = VISITED
-            res.append(i)
-            return True
-            
-        for i in range(numCourses):
-            if not dfs(i):
-                return []
-                
-        return res
+        return res if courses_finished==numCourses else []
+        
