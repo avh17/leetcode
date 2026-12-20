@@ -8,17 +8,13 @@ class Solution:
         num_islands = 0
 
         def dfs(r,c):
-            stack = [(r,c)] # O(n*m)
-            seen.add((r,c)) # O(n*m)
             
-            while stack: # O(n*m)
-                row, col = stack.pop()
-                for dr, dc in directions:
-                    nr, nc = row+dr, col+dc
-                    if min(nr, nc)<0 or nr>=ROWS or nc>=COLS or (nr, nc) in seen or grid[nr][nc]=="0":
-                        continue
-                    seen.add((nr, nc))
-                    stack.append((nr, nc))
+            for dr, dc in directions:
+                nr, nc = r+dr, c+dc
+                if min(nr, nc)<0 or nr>=ROWS or nc>=COLS or (nr, nc) in seen or grid[nr][nc]=="0":
+                    continue
+                seen.add((nr, nc))
+                dfs(nr, nc)
                 
 
         for r in range(ROWS): # O(n)
