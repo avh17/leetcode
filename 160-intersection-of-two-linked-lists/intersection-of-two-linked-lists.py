@@ -6,6 +6,7 @@
 
 class Solution:
     def getIntersectionNode(self, headA: ListNode, headB: ListNode) -> Optional[ListNode]:
+        # a -> c1 b->b3 a-c3 b-c2 
         a = headA
         b = headB
 
@@ -14,4 +15,3 @@ class Solution:
             b = b.next if b else headA
 
         return a
-        
